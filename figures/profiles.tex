@@ -1,0 +1,15 @@
+\documentclass[tikz,border=4pt]{standalone}
+\input{style}
+\begin{document}
+\begin{tikzpicture}
+\begin{axis}[paper,title={(a) Intersecting contacts},xmin=4,xmax=40,ymin=0,ymax=7,xlabel={$\log(1/t)$},ylabel={$F(t)/\sqrt t$},xtick={4,10,20,30,40}]
+\addplot[one] table[x=logp,y=full]{logarithm.dat};\addlegendentry{Exact trace}
+\addplot[two] table[x=logp,y=lead]{logarithm.dat};\addlegendentry{Leading logarithm}
+\end{axis}
+\begin{axis}[paper,xshift=8.4cm,title={(b) Oscillating contact},xmin=0,xmax=2,ymin=.12,ymax=.319,xlabel={$\log(1/p)/(6\pi)$},ylabel={$P_\lambda-KJ(\lambda)$},xtick={0,.5,1,1.5,2},ytick={.15,.2,.25,.3},legend columns=3,legend pos=north west]
+\addplot[one] table[x=phase,y=anchored]{period.dat};\addlegendentry{$\lambda=0$}
+\addplot[two] table[x=phase,y=half]{period.dat};\addlegendentry{$1/2$}
+\addplot[three] table[x=phase,y=thin]{period.dat};\addlegendentry{$1$}
+\end{axis}
+\end{tikzpicture}
+\end{document}
